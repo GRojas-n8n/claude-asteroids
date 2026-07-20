@@ -62,15 +62,6 @@ const RADII  = [0, 16, 30, 50];   // por tamaño 1, 2, 3
 const SPEEDS = [0, 85, 55, 32];   // velocidad base por tamaño
 const POINTS = [0, 100, 50, 20];  // puntos por tamaño
 
-// Formas fijas (variaciones) para asteroides grandes, como alternativa a la forma procedural aleatoria
-const LARGE_ASTEROID_SHAPES = [
-  [
-    [-0.070, -0.998], [0.509, -0.789], [0.523, -0.217], [0.976, -0.057],
-    [0.781, 0.500], [0.383, 0.556], [0.084, 0.918], [-0.592, 0.640],
-    [-0.815, 0.033], [-0.976, -0.022], [-0.801, -0.566],
-  ],
-];
-
 class Asteroid {
   constructor(x, y, size = 3) {
     this.x    = x;
@@ -86,19 +77,12 @@ class Asteroid {
     this.rotSpeed = rand(-1.2, 1.2);
     this.rot = rand(0, Math.PI * 2);
 
-    if (size === 3 && Math.random() < 0.5) {
-      // Variación de forma fija
-      const shape = LARGE_ASTEROID_SHAPES[randInt(0, LARGE_ASTEROID_SHAPES.length - 1)];
-      this.verts = shape.map(([nx, ny]) => [nx * this.radius, ny * this.radius]);
-    } else {
-      // Polígono irregular procedural
-      const n = randInt(8, 13);
-      this.verts = [];
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const r = this.radius * rand(0.6, 1.0);
-        this.verts.push([Math.cos(a) * r, Math.sin(a) * r]);
-      }
+    const n = randInt(8, 13);
+    this.verts = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const r = this.radius * rand(0.6, 1.0);
+      this.verts.push([Math.cos(a) * r, Math.sin(a) * r]);
     }
   }
 
